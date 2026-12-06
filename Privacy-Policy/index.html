@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policies</title>
+  <style>
+    :root {
+      --page-background: #e6e6e6;
+      --card-background: #f5f5f5;
+      --navy: #020024;
+      --green: #00a16b;
+      --text-muted: #34344f;
+      --border: rgba(2, 0, 36, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 88% 92%, rgba(2, 0, 36, 0.1), transparent 28rem),
+        var(--page-background);
+      color: var(--navy);
+    }
+
+    body {
+      min-height: 100vh;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .container {
+      position: relative;
+      background: rgba(230, 230, 230, 0.72);
+      border: 1px solid rgba(2, 0, 36, 0.1);
+      border-radius: 24px;
+      box-shadow:
+        0 24px 60px rgba(2, 0, 36, 0.12),
+        0 4px 14px rgba(2, 0, 36, 0.05);
+      padding: clamp(24px, 5vw, 52px);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 24px;
+      padding: 10px 8px 14px;
+      overflow: visible;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+      text-align: center;
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(18px, 3vw, 22px);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      background: linear-gradient(45deg, #020024, #00a16b 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p { margin: 0 0 18px; color: var(--text-muted); }
+
+    a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(0, 161, 107, 0.45);
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--navy); text-decoration-color: var(--navy); }
+
+    .Bold {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 8px 14px;
+      color: var(--navy);
+      font-weight: 700;
+      border: 1px solid rgba(0, 161, 107, 0.18);
+      border-radius: 999px;
+      background: rgba(0, 161, 107, 0.07);
+      box-shadow: 0 5px 14px rgba(2, 0, 36, 0.05);
+    }
+
+    .search {
+      width: 100%;
+      margin: 4px 0 22px;
+      padding: 12px 18px;
+      font: inherit;
+      color: var(--navy);
+      border: 1px solid rgba(2, 0, 36, 0.06);
+      border-radius: 999px;
+      background: rgba(230, 230, 230, 0.46);
+      box-shadow:
+        inset 3px 3px 8px rgba(2, 0, 36, 0.08),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+    }
+    .search:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .policy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 400;
+      border: 1px solid rgba(2, 0, 36, 0.06);
+      border-left: 3px solid var(--green);
+      border-radius: 14px;
+      background: rgba(230, 230, 230, 0.46);
+      box-shadow:
+        inset 3px 3px 8px rgba(2, 0, 36, 0.08),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .policy:hover, .policy:focus-visible {
+      color: inherit;
+      transform: translateX(4px);
+      box-shadow:
+        0 8px 22px rgba(2, 0, 36, 0.12),
+        inset 3px 3px 8px rgba(2, 0, 36, 0.04),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+    }
+    .policy:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    .policy small { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+    .policy .arrow { flex: 0 0 auto; color: var(--green); font-weight: 700; font-size: 20px; }
+
+    .status { text-align: center; margin: 24px 0 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .policy { transition: none; }
+      .policy:hover, .policy:focus-visible { transform: none; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; font-size: 14px; }
+      .container { padding: 22px 16px; }
+      .policy { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <center><h1>Privacy Policies</h1></center>
+    <p class="Bold" id="count">Loading policies…</p>
+    <p>
+      CrossedGameZ respects your privacy. Choose an application below to read its Privacy Policy.
+    </p>
+
+    <input class="search" id="search" type="search" placeholder="Search applications" aria-label="Search applications" hidden>
+    <ul class="list" id="list"></ul>
+    <p class="status" id="status"></p>
+
+    <p class="status">
+      Questions? Contact us at <a href="mailto:crossedgamez@gmail.com">crossedgamez@gmail.com</a>.
+    </p>
+  </div>
+
+  <script>
+    /*
+      HOW IT WORKS
+      Every sub-folder of /privacy-policy that has its own index.html is listed automatically.
+      The folder list is read from the GitHub API, so adding a new folder to the repo is all that's needed.
+      The repository details are detected from the GitHub Pages address (owner.github.io/repo/privacy-policy/).
+      If you use a custom domain, fill in OWNER and REPO below.
+    */
+    const OWNER  = '';               // e.g. 'crossedgamez'   (leave empty to auto-detect)
+    const REPO   = '';               // e.g. 'crossedgamez.github.io'
+    const BRANCH = '';               // leave empty to use the default branch
+    const FOLDER = 'privacy-policy'; // folder that holds this page
+
+    // Used only if the GitHub API cannot be reached (offline, rate limit...)
+    const FALLBACK = ['jeflen', 'fluencyCards'];
+
+    const listEl = document.getElementById('list');
+    const countEl = document.getElementById('count');
+    const statusEl = document.getElementById('status');
+    const searchEl = document.getElementById('search');
+    let policies = [];
+
+    function detectRepo() {
+      if (OWNER && REPO) return { owner: OWNER, repo: REPO };
+      const host = location.hostname;
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        // project site: owner.github.io/repo/privacy-policy/  |  user site: owner.github.io/privacy-policy/
+        const repo = parts[0] && parts[0] !== FOLDER ? parts[0] : host;
+        return { owner, repo };
+      }
+      return null;
+    }
+
+    function prettify(name) {
+      return name
+        .replace(/[-_]+/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    async function listFolders() {
+      const cached = sessionStorage.getItem('pp-folders');
+      if (cached) return JSON.parse(cached);
+
+      const info = detectRepo();
+      if (!info) throw new Error('Repository not detected');
+      const ref = BRANCH ? '?ref=' + encodeURIComponent(BRANCH) : '';
+      const url = `https://api.github.com/repos/${info.owner}/${info.repo}/contents/${FOLDER}${ref}`;
+      const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      const items = await res.json();
+      const folders = items.filter(i => i.type === 'dir').map(i => i.name).sort((a, b) => a.localeCompare(b));
+      sessionStorage.setItem('pp-folders', JSON.stringify(folders));
+      return folders;
+    }
+
+    async function readPolicy(folder) {
+      const entry = { folder, name: prettify(folder), updated: '' };
+      try {
+        const res = await fetch(`./${encodeURIComponent(folder)}/index.html`);
+        if (!res.ok) return null;                       // no index.html: not a policy
+        const text = await res.text();
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const body = doc.body ? doc.body.textContent.replace(/\s+/g, ' ') : '';
+        const app = body.match(/when you use ([^.]+?)\./i);
+        if (app) entry.name = app[1].trim();
+        const date = body.match(/Last updated:\s*([A-Za-z]+ \d{1,2}, \d{4})/i);
+        if (date) entry.updated = date[1];
+      } catch (e) { /* keep defaults */ }
+      return entry;
+    }
+
+    function render(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const shown = policies.filter(p => p.name.toLowerCase().includes(q) || p.folder.toLowerCase().includes(q));
+      listEl.innerHTML = '';
+      shown.forEach(p => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'policy';
+        a.href = `./${encodeURIComponent(p.folder)}/`;
+        const left = document.createElement('div');
+        const h = document.createElement('h2');
+        h.textContent = p.name;
+        left.appendChild(h);
+        if (p.updated) {
+          const s = document.createElement('small');
+          s.textContent = 'Last updated: ' + p.updated;
+          left.appendChild(s);
+        }
+        const arrow = document.createElement('span');
+        arrow.className = 'arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '›';
+        a.append(left, arrow);
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+      statusEl.textContent = shown.length || !policies.length ? '' : 'No application matches your search.';
+    }
+
+    async function init() {
+      let folders;
+      try {
+        folders = await listFolders();
+      } catch (e) {
+        folders = FALLBACK;
+      }
+      const results = await Promise.all(folders.map(readPolicy));
+      policies = results.filter(Boolean);
+      countEl.textContent = policies.length === 1 ? '1 application' : policies.length + ' applications';
+      if (!policies.length) {
+        statusEl.textContent = 'No privacy policies found yet.';
+        return;
+      }
+      searchEl.hidden = policies.length < 4;
+      render();
+    }
+
+    searchEl.addEventListener('input', () => render(searchEl.value));
+    init();
+  </script>
+</body>
+</html>
