@@ -189,13 +189,12 @@
       The repository details are detected from the GitHub Pages address (owner.github.io/repo/privacy-policy/).
       If you use a custom domain, fill in OWNER and REPO below.
     */
-    const OWNER  = '';               // e.g. 'crossedgamez'   (leave empty to auto-detect)
-    const REPO   = 'crossedgamez.github.io';               // e.g. 'crossedgamez.github.io'
-    const BRANCH = '';               // leave empty to use the default branch
-    const FOLDER = 'privacy-policy'; // folder that holds this page
+    const OWNER  = 'crossedgamez';
+    const REPO   = 'crossedgamez.github.io';
+    const BRANCH = '';
+    const FOLDER = 'Privacy-Policy';   // capital P, must match the repo exactly
 
-    // Used only if the GitHub API cannot be reached (offline, rate limit...)
-    const FALLBACK = ['jeflen', 'fluencyCards'];
+    const FALLBACK = ['Jeflen', 'FluencyCards'];
 
     const listEl = document.getElementById('list');
     const countEl = document.getElementById('count');
@@ -230,7 +229,8 @@
       const info = detectRepo();
       if (!info) throw new Error('Repository not detected');
       const ref = BRANCH ? '?ref=' + encodeURIComponent(BRANCH) : '';
-      const url = `https://api.github.com/repos/${info.owner}/${info.repo}/contents/${FOLDER}${ref}`;
+      const path = FOLDER ? '/' + FOLDER : '';
+      const url = `https://api.github.com/repos/${info.owner}/${info.repo}/contents${path}${ref}`;
       const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
       if (!res.ok) throw new Error('GitHub API ' + res.status);
       const items = await res.json();
